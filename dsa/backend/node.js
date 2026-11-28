@@ -14,7 +14,7 @@
 
 //**process.argv(arguments) 
 
-// console.log(process.argv);//here no arguments are passed 
+//console.log(process.argv);//here no arguments are passed 
 //input in powershell,    PS C:\Users\shive\New folder (2)\dsa\backend> node node.js
 // Output in powershell:
 // [
@@ -23,7 +23,9 @@
 // ]
 
 
-//in powershell, when we pass argument like PS C:\Users\shive\New folder (2)\dsa\backend> node node.js hello value then the output will be in powershell:
+console.log(process.argv);
+//input in  powershell, when we pass argument like PS C:\Users\shive\New folder (2)\dsa\backend> node node.js hello value then the output will be in powershell:
+//output in powershell,
 // [
 //   'C:\\Program Files\\nodejs\\node.exe', //this is the executable path for node 
 //   'C:\\Users\\shive\\New folder (2)\\dsa\\backend\\node.js', //this is the current file path
@@ -37,7 +39,7 @@
 // for (let i = 2; i < args.length; i++) {
 //     console.log(`hello to  ${args[i]}`);
 // }
-// input in powershell , PS C:\Users\shive\New folder (2)\dsa\backend> node node.js shivam singh kushwah
+// input in powershell ,  (2)\dsa\backend> node node.js shivam singh kushwah
 // Output in powershell:
 // hello to  shivam
 // hello to  singh
