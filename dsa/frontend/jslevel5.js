@@ -41,6 +41,7 @@ rollDice();//3
 
 function printInfo(name) {
     console.log(name);
+    console.log("hello");
 }
 
 printInfo("shivam");//shivam
@@ -54,10 +55,10 @@ function printInfo(name, age) {
 printInfo("shivam", 25);//shivam , 25 // if we pass only one argument like 25 then it will treat as name parameter not age parameter
 
 
-function printInfo(name, age) {
+function printInf(name, age) {
     console.log(`${name} is ${age} years old`);
 }
-printInfo(23);//23 treat as name parameter not age parameter // jho value phele pass karege woh phele parameter mein pass hogi order matter karega
+printInf(23);//23 treat as name parameter not age parameter // jho value phele pass karege woh phele parameter mein pass hogi order matter karega
 
 function sum(a, b) {
     console.log(a + b);
@@ -85,23 +86,23 @@ printTable(5); // 5, 10, 15, 20, 25, 30, 35, 40, 45, 50
 function add(a, b) {
     return a + b;//return 15 but not print 15 because we are not calling console.log() function
 }
-
-let result = add(5, 10);//result variable mein add function ka return value store ho gaya
+let result = add(5, 10);//result variable mein add function ki return value store ho gayi hai
 console.log(result); // 15
 
 
 function multiply(a, b) {
     console.log("hello1");
-    return a * b;//return ke baad function ka kaam khatam ho jata hai aur function ke andar ke code execute nahi hote
-    console.log("hello2");//yeh line execute nahi hogi
+    return a * b;  //return ke baad function ka kaam khatam ho jata hai aur function ke andar ke code execute nahi hote
+    console.log("hello2");  //yeh line execute nahi hogi
 }
 console.log(multiply(10, 5)); // 50 replce kar dega multiply(10, 5)
 
 
 function sum(a, b) {
     return a + b;
-}
+};
 console.log(sum(sum(1,2), 10)); // 13
+
 
 //question
 
@@ -112,8 +113,8 @@ function getSum(n) {
     }
     return sum;
 }
-
 console.log(getSum(5)); // 15 (1 + 2 + 3 + 4 + 5)
+
 
 //create a function that retuns the concatenation of all the strings in an array
 
@@ -135,7 +136,7 @@ console.log(concat(str)); // "Hello World!"
 //     let su = a + b;//this sum variable is only accessible inside the calsum function, it is not accessible outside the function
 // }
 // calsum(5, 10);
-// console.log(su); // ReferenceError: sum is not defined (sum variable is not accessible outside the function)
+// console.log(su); // ReferenceError: su is not defined (su variable is not accessible outside the function)
 
 
 let summ = 3;//this sum variable is global scope - this sum variable is accessible outside the calsum function, it is not accessible inside the function
@@ -153,17 +154,20 @@ console.log(summ);//3
 }
 // console.log(x); // ReferenceError: x is not defined (x variable is not accessible outside the block)
 
+
 {
-    var y = 20; // y is accessible outside this block
-    console.log(y); // 20
+   var y = 20; // y is accessible outside this block
 }
+console.log(y); // 20
+
 
 for (let i = 0; i < 5; i++) {
     console.log(i); // 0, 1, 2, 3, 4
 }
 //console.log(i); // ReferenceError: i is not defined (i variable is not accessible outside the for loop block)
 
-//lexical scope
+
+//**lexical scope
 
 function outerFunction() {
     let x = 10; // x is accessible within outerFunction and innerFunction
@@ -181,6 +185,7 @@ function outerFunction() {
 outerFunction();
 //innerFunction(); // ReferenceError: innerFunction is not defined (innerFunction is not accessible outside outerFunction)
 
+
 //question
 
 let greet = "hello";
@@ -197,13 +202,14 @@ function outerGreet() {
 console.log(greet); // "hello" (global variable)
 outerGreet(); // calling outerGreet function
 
+
 //function expression
 
 let addd = function(a, b) {
     return a + b;
 };
 console.log(addd(5, 10)); // 15 // calling the function expression using the variable name
-//console.log(addd); // error - addd has been declared
+//console.log(addd); // error - addd has been declared and  no parameter pass kiya hai
 
 
 let hello = function() {
@@ -221,7 +227,8 @@ hi = function() {//updating the function expression using the variable name
 }
 console.log(hi()); //noooo 
 
-//higher order function
+
+//**higher order function
 
 function multipleGreet(func, count) {
     for (let i = 0; i <= count; i++) {
@@ -238,69 +245,69 @@ multipleGreet(greeet, 3); // calling the higher order function with greeet funct
 //multipleGreet(function() { console.log("hello")}, 3); // calling the higher order function with anonymous function and count 3
 
 
-//higher order function(return)
+// //higher order function(return)
 
-//example of odd
-let odd = function(num) {
-    console.log(num % 2 != 0);
-}
-console.log(odd(5)); // true
+// //example of odd
+// let odd = function(num) {
+//     console.log(num % 2 != 0);
+// }
+// console.log(odd(5)); // true
 
 
-function oddorEvenfactory(request) {
-    if(request == "odd") {
-        let odd = function(n) {
-            console.log(!(n % 2 == 0));
-        }
-        return odd;
-    } else if(request == "even") {
-        let even = function(n) {
-            console.log(n % 2 === 0);
-        }   
-        return even;
-    }else  {
-        console.log("invalid request");
-    }
-}
-
-let request = "odd";
-let oddFunction = oddorEvenfactory();
-oddFunction(5); // true
-
-//dry run
-
-// JavaScript defines oddorEvenfactory
-// The function is available to call, but its body does not run yet.
-
-// request is set to "odd"
+// function oddorEvenfactory(request) {
+//     if(request == "odd") {
+//         let odd = function(n) {
+//             console.log(!(n % 2 == 0));
+//         }
+//         return odd;
+//     } else if(request == "even") {
+//         let even = function(n) {
+//             console.log(n % 2 === 0);
+//         }   
+//         return even;
+//     }else  {
+//         console.log("invalid request");
+//     }
+// }
 
 // let request = "odd";
-// This happens before the factory is called, so request has the value "odd" when the function checks it.
-
-// The factory function is called
-
 // let oddFunction = oddorEvenfactory();
-// Inside oddorEvenfactory, JavaScript checks:
+// oddFunction(5); // true
 
-// if (request == "odd")
-// The condition is true, so it creates the odd function:
+// //dry run
 
-// let odd = function(n) {
-//     console.log(n % 2 !== 0);
-// }
-// The factory returns that function. The returned function is stored in oddFunction.
+// // JavaScript defines oddorEvenfactory
+// // The function is available to call, but its body does not run yet.
 
-// The returned function is called with 5
+// // request is set to "odd"
 
-// oddFunction(5);
-// Inside the function, n is 5. JavaScript evaluates:
+// // let request = "odd";
+// // This happens before the factory is called, so request has the value "odd" when the function checks it.
 
-// 5 % 2 !== 0
-// 5 % 2 gives 1 (the remainder after dividing 5 by 2).
-// 1 !== 0 is true.
-// The result is printed
+// // The factory function is called
 
-// console.log(true);
-// That is why the output is:
+// // let oddFunction = oddorEvenfactory();
+// // Inside oddorEvenfactory, JavaScript checks:
 
-// true
+// // if (request == "odd")
+// // The condition is true, so it creates the odd function:
+
+// // let odd = function(n) {
+// //     console.log(n % 2 !== 0);
+// // }
+// // The factory returns that function. The returned function is stored in oddFunction.
+
+// // The returned function is called with 5
+
+// // oddFunction(5);
+// // Inside the function, n is 5. JavaScript evaluates:
+
+// // 5 % 2 !== 0
+// // 5 % 2 gives 1 (the remainder after dividing 5 by 2).
+// // 1 !== 0 is true.
+// // The result is printed
+
+// // console.log(true);
+// // That is why the output is:
+
+// // true
