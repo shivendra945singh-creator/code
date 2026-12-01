@@ -35,6 +35,7 @@ let obj = {//we generally prefer that keys are in string format
 };
 console.log(obj[1]);//a // but when we use obj.1 error will come because [] convert numerical  keys into string  and then that srting will search 1: "a"
 
+
 //add or update values
 
 let stud = {
@@ -50,7 +51,7 @@ console.log(stud);
 delete stud.age;//delete
 console.log(stud);
 
-//object of objects
+// **object of objects
 
 const classInfo = {
     aman: {
@@ -73,7 +74,7 @@ console.log(classInfo.aman.city);
 classInfo.aman.city = "goa";
 console.log(classInfo);
 
-//array of objects
+//**array of objects
 
 const classInfos = [
     {

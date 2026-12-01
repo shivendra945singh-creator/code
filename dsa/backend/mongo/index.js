@@ -20,6 +20,6 @@ const userSchema =   new mongoose.Schema({
 });
 
 //**models 
-const User = mongoose.model("User", userSchema);//collection create
+const User = mongoose.model("User", userSchema);//collection(User) create
 //or
-//const Employee = mongoose.model("Employee", userSchema);
+//const Employee = mongoose.model("Employee", userSchema);//collection(Employee) create 
