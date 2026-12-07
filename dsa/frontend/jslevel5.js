@@ -245,69 +245,69 @@ multipleGreet(greeet, 3); // calling the higher order function with greeet funct
 //multipleGreet(function() { console.log("hello")}, 3); // calling the higher order function with anonymous function and count 3
 
 
-// //higher order function(return)
+//higher order function(return)
 
-// //example of odd
-// let odd = function(num) {
-//     console.log(num % 2 != 0);
-// }
-// console.log(odd(5)); // true
+//example of odd
+let odd = function(num) {
+    console.log(num % 2 != 0);
+}
+console.log(odd(5)); // true
 
 
-// function oddorEvenfactory(request) {
-//     if(request == "odd") {
-//         let odd = function(n) {
-//             console.log(!(n % 2 == 0));
-//         }
-//         return odd;
-//     } else if(request == "even") {
-//         let even = function(n) {
-//             console.log(n % 2 === 0);
-//         }   
-//         return even;
-//     }else  {
-//         console.log("invalid request");
-//     }
-// }
+function oddorEvenfactory(request) {
+    if(request == "odd") {
+        let odd = function(n) {
+            console.log(!(n % 2 == 0));
+        }
+        return odd;
+    } else if(request == "even") {
+        let even = function(n) {
+            console.log(n % 2 === 0);
+        }   
+        return even;
+    }else  {
+        console.log("invalid request");
+    }
+}
+
+let request = "odd";
+let oddFunction = oddorEvenfactory();
+oddFunction(5); // true
+
+//dry run
+
+// JavaScript defines oddorEvenfactory
+// The function is available to call, but its body does not run yet.
+
+// request is set to "odd"
 
 // let request = "odd";
+// This happens before the factory is called, so request has the value "odd" when the function checks it.
+
+// The factory function is called
+
 // let oddFunction = oddorEvenfactory();
-// oddFunction(5); // true
+// Inside oddorEvenfactory, JavaScript checks:
 
-// //dry run
+// if (request == "odd")
+// The condition is true, so it creates the odd function:
 
-// // JavaScript defines oddorEvenfactory
-// // The function is available to call, but its body does not run yet.
+// let odd = function(n) {
+//     console.log(n % 2 !== 0);
+// }
+// The factory returns that function. The returned function is stored in oddFunction.
 
-// // request is set to "odd"
+// The returned function is called with 5
 
-// // let request = "odd";
-// // This happens before the factory is called, so request has the value "odd" when the function checks it.
+// oddFunction(5);
+// Inside the function, n is 5. JavaScript evaluates:
 
-// // The factory function is called
+// 5 % 2 !== 0
+// 5 % 2 gives 1 (the remainder after dividing 5 by 2).
+// 1 !== 0 is true.
+// The result is printed
 
-// // let oddFunction = oddorEvenfactory();
-// // Inside oddorEvenfactory, JavaScript checks:
+// console.log(true);
+// That is why the output is:
 
-// // if (request == "odd")
-// // The condition is true, so it creates the odd function:
-
-// // let odd = function(n) {
-// //     console.log(n % 2 !== 0);
-// // }
-// // The factory returns that function. The returned function is stored in oddFunction.
-
-// // The returned function is called with 5
-
-// // oddFunction(5);
-// // Inside the function, n is 5. JavaScript evaluates:
-
-// // 5 % 2 !== 0
-// // 5 % 2 gives 1 (the remainder after dividing 5 by 2).
-// // 1 !== 0 is true.
-// // The result is printed
-
-// // console.log(true);
-// // That is why the output is:
-
-// // true
+// true
