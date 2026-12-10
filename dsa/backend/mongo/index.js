@@ -23,3 +23,12 @@ const userSchema =   new mongoose.Schema({
 const User = mongoose.model("User", userSchema);//collection(User) create
 //or
 //const Employee = mongoose.model("Employee", userSchema);//collection(Employee) create 
+
+//**insert */
+const User1 = new User({
+    name: "John Doe",
+    email: "john.doe@example.com",
+    age: 30
+});
+await User1.save();
+console.log("User saved:", User1);
