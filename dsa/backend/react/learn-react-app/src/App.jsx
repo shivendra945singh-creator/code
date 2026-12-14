@@ -59,7 +59,6 @@
 //   );
 // }
 
-
 // export default App;
 
 //or
@@ -162,12 +161,33 @@
 
 //**Structuring component
 
+// import './App.css';
+// import ProductTab from "./ProductTab";
+
+
+// function App() { 
+//   return <ProductTab />;
+// }
+
+// export default App;
+
+
+//** activity 
+
 import './App.css';
 import ProductTab from "./ProductTab";
+import Activity from './activity.jsx';
 
 
 function App() { 
-  return <ProductTab />;
+  return (
+    <>
+     <ProductTab />
+     <Activity userName={"shiv"} textColor={"yellow"} />
+      <Activity userName={"shiv"} textColor={"blue"} />
+    </>
+
+  )
 }
 
 export default App;
