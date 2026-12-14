@@ -174,20 +174,38 @@
 
 //** activity 
 
+// import './App.css';
+// import ProductTab from "./ProductTab";
+// import Activity from './activity.jsx';
+
+
+// function App() { 
+//   return (
+//     <>
+//      <ProductTab />
+//      <Activity userName={"shiv"} textColor={"yellow"} />
+//       <Activity userName={"shiv"} textColor={"blue"} />
+//     </>
+
+//   )
+// }
+
+// export default App;
+
+//** click event 
+
 import './App.css';
 import ProductTab from "./ProductTab";
 import Activity from './activity.jsx';
+import Button from './button.jsx';
 
 
 function App() { 
   return (
-    <>
-     <ProductTab />
-     <Activity userName={"shiv"} textColor={"yellow"} />
-      <Activity userName={"shiv"} textColor={"blue"} />
-    </>
-
-  )
+  <>
+  <Button />    
+  </>
+  );
 }
 
 export default App;
