@@ -192,18 +192,72 @@
 
 // export default App;
 
+
 //** click event 
 
+// import './App.css';
+// import ProductTab from "./ProductTab";
+// import Activity from './activity.jsx';
+// import Button from './button.jsx';
+
+
+// function App() { 
+//   return (
+//   <>
+//   <Button />    
+//   </>
+//   );
+// }
+
+// export default App;
+
+
+// ** click object 
+
+// import './App.css';
+// import ProductTab from "./ProductTab";
+// import Activity from './activity.jsx';
+// import Form from './Form.jsx';
+
+// function App() { 
+//   return (
+//   <>
+//   <Form />   
+//   </>
+//   );
+// }
+
+// export default App;
+
+
+//** states in react 
+
+// import './App.css';
+// import Counter from './Counter.jsx';
+
+// function App() { 
+//   return (
+//   <>
+//   <h1> States in react</h1>
+//   <Counter />   
+//   </>
+//   );
+// }
+
+// export default App;
+
+
+//**useState() 
+
 import './App.css';
-import ProductTab from "./ProductTab";
-import Activity from './activity.jsx';
-import Button from './button.jsx';
+import Counter from './Counter.jsx';
 
 
 function App() { 
   return (
   <>
-  <Button />    
+  <h1> States in react</h1>
+  <Counter />   
   </>
   );
 }
