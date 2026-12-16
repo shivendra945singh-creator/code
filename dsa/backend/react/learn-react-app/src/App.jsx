@@ -285,14 +285,31 @@
 
 //** objects & state 
 
+// import './App.css';
+// import LudoBoard from './LudoBoard';
+
+
+// function App() { 
+//   return (
+//   <>
+//   <LudoBoard />   
+//   </>
+//   );
+// }
+
+// export default App;
+
+
+//** create a to-do list
+
 import './App.css';
-import LudoBoard from './LudoBoard';
+import TodoList from './TodoList';
 
 
 function App() { 
   return (
   <>
-  <LudoBoard />   
+  <TodoList  />   
   </>
   );
 }
