@@ -249,15 +249,50 @@
 
 //**useState() 
 
+// import './App.css';
+// import Counter from './Counter.jsx';
+
+
+// function App() { 
+//   return (
+//   <>
+//   <h1> States in react</h1>
+//   <Counter />   
+//   </>
+//   );
+// }
+
+// export default App;
+
+
+//**Re-render : how it does work?
+
+// import './App.css';
+// import Counter from './Counter.jsx';
+
+
+// function App() { 
+//   return (
+//   <>
+//   <h1> States in react</h1>
+//   <Counter />   
+//   </>
+//   );
+// }
+
+// export default App;
+
+
+//** objects & state 
+
 import './App.css';
-import Counter from './Counter.jsx';
+import LudoBoard from './LudoBoard';
 
 
 function App() { 
   return (
   <>
-  <h1> States in react</h1>
-  <Counter />   
+  <LudoBoard />   
   </>
   );
 }
