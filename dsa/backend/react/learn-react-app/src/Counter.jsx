@@ -76,7 +76,7 @@
 
 // export default function Counter() {
 //     let [count, setCount] = useState(0);  //initilize for once  // when we click on button then not  only count value rerender/update , whole lines rerender/execute again except this line execute only once time 
-//     console.log("component is rendered");  // from this to below reinitilize again & again //show in console   //component rerender mein ye lines again & again execute hotti hai
+//     console.log("component is rerendered");  // from this to below reinitilize again & again //show in console   //component rerender mein ye lines again & again execute hotti hai
 //     console.log(`count ${count}`);
 
 //     let insCount = () => {
@@ -139,7 +139,7 @@
 
 // export default function Counter() {
 //     let [count, setCount] = useState(0);  
-//     console.log("component is rendered"); 
+//     console.log("component is rerendered"); 
 //     console.log(`count ${count}`);
 
 //     let insCount = () => {
