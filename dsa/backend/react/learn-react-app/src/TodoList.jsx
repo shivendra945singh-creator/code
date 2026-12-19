@@ -154,9 +154,44 @@
 // 	• Input box ko wapas khali karne ke liye newTodo ko empty string "" set kar diya jata hai.
 // 3. Re-render: React updated todos array par .map() chalata hai aur screen par dono tasks ("sample task" aur "Buy milk") render ho jate hain.
 
+// Line <li key={todo.id}>{todo.task}</li> browser mein ek bullet point banata hai jo task ka text dikhata hai, aur peeche se React ko har item ki ek unique pehchan (key) deta hai.
+
+// • {todo.task}: Curly braces {} ka matlab hai ki hum JSX ke andar JavaScript likh rahe hain. Kyunki todo ek object hai (jaise { task: "sample task", id: "123..." }), toh todo.task uske andar ka text nikal kar screen par print kar deta hai.
+// • key={todo.id}: Yeh React ka ek special attribute hai jo sirf React ke internal use ke liye hota hai (browser ke HTML mein nahi dikhta). Jab todos.map() loop chalakar ek saath kai <li> banata hai, toh React ko har item ko alag se pehchanne ke liye ek unique key chahiye hoti hai—taaki baad mein kisi item ko update ya delete karte waqt React confuse na ho. uuidv4() se bani todo.id har task ko ek bilkul alag ID deti hai.
+
+// Maan lijiye aapke todos array mein 2 tasks hain, jinko uuidv4() ne unique IDs di hain.
+
+// 1. Data (JavaScript Array jo todos state mein hai):
+
+// javascript
+// todos = [
+//   { task: "Read React docs", id: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" },
+//   { task: "Buy groceries",   id: "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed" }
+// ];
+
+// 2. Jab .map() chalta hai (React ke andar):
+
+// todos.map((todo) => <li key={todo.id}>{todo.task}</li>) har object ke liye ek <li> banata hai:
+// jsx
+// // Pehla item (todo 1)
+// <li key="9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d">
+//   Read React docs
+// </li>
+
+// // Doosra item (todo 2)
+// <li key="1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed">
+//   Buy groceries
+// </li>
+// Use code with caution.
+
+// 3. Screen par kya dikhta hai (Browser Output):
+
+// Browser key ko chhupa deta hai (use sirf React apni memory mein rakhta hai) aur screen par sirf todo.task dikhata hai:
+// • Read React docs
+// • Buy groceries
+
 
 //** deleting from arrays 
-
 
 import {useState} from "react";
 import { v4 as uuidv4 } from "uuid";
@@ -178,10 +213,11 @@ export default function TodoList() {
     };
 
     let deleteTodo = (id) => { //id pass as argument
-        //console.log(id);
-        // let copy = todos.filter((todo) => todo.id != id); //filter method return new copy // filter generate new array   //jo mein task delete kar duga woh new array mein nhi dekega console mein
+        // console.log(id);
+        // let copy = todos.filter((todo) => todo.id != id); //filter method return new copy array // filter generate new array   //jo mein task delete kar duga woh new array mein nhi dekega console mein
         // console.log(copy);
-        setTodos(todos.filter((todo) => todo.id != id));  //update show on ui
+        // or(to solve above problem)
+       setTodos(todos.filter((todo) => todo.id != id));    //update show on ui
     }; 
     
     return(
@@ -199,12 +235,160 @@ export default function TodoList() {
                 <li key={todo.id}>
                   <span>{todo.task}</span> 
                   &nbsp;&nbsp;&nbsp;
-                 <button onClick={deleteTodo(todo.id)}>delete</button>    {/* // ye method execute ho jayega pir on click karne se kuch nhi hoga. automatically  woh kud hi execute ho jayega delete button par click karne se kuch nhi hoga // mein  key pass karna chata hu par iss function ko abi execute nhi karna chata hu */}
+                {/* <button onClick={deleteTodo(todo.id)}>delete</button> */}   {/* // ye method execute ho jayega pir on click karne se kuch nhi hoga. automatically  woh kud hi execute ho jayega delete button par click karne se kuch nhi hoga // mein  key pass karna chata hu par iss function ko abi execute nhi karna chata hu */}
                 {/* //or to solve above problem write as arrow function */}
-                <button onClick={() => deleteTodo(todo.id)}>delete</button>   {/*  method ko execute nhi karega bus uski copy create kardega with some argument  // ab delete par click karuga toh uski aaygi console mein*/}
+                <button onClick={() => deleteTodo(todo.id)}>delete</button>      {/*  method ko execute nhi karega bus uski copy create kardega with some argument  // ab delete par click karuga toh uski aaygi console mein*/}
                 </li>  
             ))}
         </ul>
         </>
     );
 }
+
+//dry run
+
+// onClick={() => deleteTodo(todo.id)}: Yahan arrow function () => lagana zaroori hai taaki deleteTodo turant render hote hi na chal jaye, balki sirf tabhi chale jab user delete button par click kare.
+// todos.map() kya kya print kara rha hai show me all values with example
+
+// todos.map() har task object ke liye ek <li> block return karta hai, jisme task ka text (<span>), thoda space (&nbsp;), aur ek delete button hota hai.
+// Maan lijiye aapke todos array mein yeh 2 objects hain:
+// javascript
+// todos = [
+//   { task: "Study React", id: "101-abc" },
+//   { task: "Buy Milk",    id: "202-xyz" }
+// ];
+
+// 1. todos.map() jo JSX return karega (Behind the scenes):
+
+// Jab .map() loop chalega, toh yeh 2 <li> elements taiyar karega:
+// jsx
+// // Iteration 1 (todo = { task: "Study React", id: "101-abc" })
+// <li key="101-abc">
+//   <span>Study React</span>
+//   &nbsp;&nbsp;&nbsp;
+//   <button onClick={() => deleteTodo("101-abc")}>delete</button>
+// </li>
+
+// // Iteration 2 (todo = { task: "Buy Milk", id: "202-xyz" })
+// <li key="202-xyz">
+//   <span>Buy Milk</span>
+//   &nbsp;&nbsp;&nbsp;
+//   <button onClick={() => deleteTodo("202-xyz")}>delete</button>
+// </li>
+// Use code with caution.
+
+// 2. Screen par kya print/render hoga (Browser Output):
+
+// Browser key aur onClick ko chhupa leta hai (internal use ke liye) aur screen par sirf yeh dikhata hai:
+// • Study React     [delete]
+// • Buy Milk     [delete]
+
+// Har value ka breakdown:
+
+// • key={todo.id}: Screen par nahi dikhta; React ko batata hai ki pehle <li> ki ID "101-abc" hai aur doosre ki "202-xyz".
+// • <span>{todo.task}</span>: Screen par task ka naam print karta hai (Study React, Buy Milk).
+// • &nbsp;&nbsp;&nbsp;: Task ke naam aur button ke beech 3 spaces ki jagah chhodta hai.
+// • <button onClick={() => deleteTodo(todo.id)}>: Screen par delete button banata hai, aur har button ke saath uski apni ID ("101-abc" ya "202-xyz") judi rehti hai taaki click karne par sahi task delete ho.
+
+
+
+// Maan lijiye aapke todos array mein abhi 2 tasks hain:
+// javascript
+// todos = [
+//   { task: "Code React", id: "101" },
+//   { task: "Drink Water", id: "202" }
+// ];
+// Use code with caution.
+
+// Part 1: Jab Screen Render Hoti Hai (todos.map aur onClick)
+
+// Jab React is component ko screen par dikhata hai, toh todos.map() loop chalta hai aur har task ke liye ek <li> aur <button> banata hai:
+
+// Iteration 1 (todo = { task: "Code React", id: "101" })
+
+// jsx
+// <li key="101">
+//   <span>Code React</span>
+//   <button onClick={() => deleteTodo("101")}>delete</button>
+// </li>
+// Use code with caution.
+// • Yahan kya hua? Arrow function () => deleteTodo("101") ki wajah se deleteTodo abhi execute nahi hua. React ne bas button #1 ke onClick par ek chhota sa function bandh (bind) kar diya hai jisme "101" yaad rakha gaya hai.
+
+// Iteration 2 (todo = { task: "Drink Water", id: "202" })
+
+// jsx
+// <li key="202">
+//   <span>Drink Water</span>
+//   <button onClick={() => deleteTodo("202")}>delete</button>
+// </li>
+// Use code with caution.
+// • Yahan kya hua? Button #2 ke onClick par ek doosra arrow function bandh gaya hai jisme "202" yaad rakha gaya hai.
+// (Note: Agar aapne onClick={deleteTodo(todo.id)} bina arrow function ke likha hota, toh isi render ke waqt dono functions turant chal jaate aur list banne se pehle hi sab delete ho jata!)
+
+// Part 2: Jab User Button Par Click Karta Hai
+
+// Ab maan lijiye user ne "Code React" ke saamne wale delete button (Button #1) par click kiya.
+
+// Step 1: Arrow Function Trigger Hota Hai
+
+// Button #1 par click hote hi uska arrow function () => deleteTodo("101") chalta hai, aur woh deleteTodo("101") ko call karta hai.
+
+// Step 2: deleteTodo ke andar id aati hai
+
+// javascript
+// let deleteTodo = (id) => { // yahan id = "101" aaya
+//   setTodos(todos.filter((todo) => todo.id != id));
+// };
+// Use code with caution.
+
+// Step 3: todos.filter(...) chalta hai (Naya array banne ka process)
+
+// .filter() purane todos array ke har ek item par jaata hai aur condition check karta hai: todo.id != "101" (Kya is item ki ID "101" ke barabar nahi hai?)
+// 1. Pehla item check (todo = { task: "Code React", id: "101" }):
+// 	• Condition: "101" != "101"
+// 	• Jawab: false (Kyunki dono barabar hain!)
+// 	• Action: .filter() ise reject kar deta hai (naye array mein nahi daalega).
+// 2. Doosra item check (todo = { task: "Drink Water", id: "202" }):
+// 	• Condition: "202" != "101"
+// 	• Jawab: true (Dono alag hain!)
+// 	• Action: .filter() ise select kar leta hai (naye array mein daal dega).
+
+// Step 4: .filter() ka Result aur setTodos()
+
+// .filter() ek bilkul naya array return karta hai jisme sirf bacha hua item hai:
+// javascript
+// [
+//   { task: "Drink Water", id: "202" }
+// ]
+// Use code with caution.
+// Ab setTodos(...) is naye array ko todos state mein save kar deta hai.
+
+// Part 3: Re-Render (Screen Update)
+
+// Jaise hi setTodos naya array set karta hai, React ko pata chalta hai ki state badal gayi hai. React poora return(...) dobara chalata hai—is baar todos mein sirf "Drink Water" hai, isliye screen se "Code React" gayab ho jata hai aur sirf "Drink Water" dikhta hai.
+
+
+// onClick ko ek function ki definition chahiye hoti hai (jo baad mein chale), na ki function ka result (jo turant chal jaye).
+// JavaScript aur React mein parentheses () ka matlab hota hai "is function ko abhi isi waqt chala do".
+// Ise ek real-life example aur dry run se samajhte hain:
+
+// 1. Bina Arrow Function ke kya hota hai? (onClick={deleteTodo(todo.id)})
+
+// Jab React aapke JSX ko padhta hai aur screen par <button> bana raha hota hai (render phase):
+// 1. React dekhta hai {deleteTodo("101")}.
+// 2. Kyunki deleteTodo ke aage () laga hai, JavaScript kehta hai: "Is function ko abhi run karo aur jo return value aaye, use onClick ko de do!"
+// 3. deleteTodo("101") bina button dabaye turant chal jata hai aur task delete kar deta hai.
+// 4. Kyunki deleteTodo kuch return nahi karta, uska result undefined aata hai, toh button ban jata hai: <button onClick={undefined}>.
+// 5. Ab jab user asli mein button par click karta hai, toh onClick ke paas kuch bacha hi nahi hota chalane ke liye!
+
+// 2. Arrow Function lagane se kya hota hai? (onClick={() => deleteTodo(todo.id)})
+
+// Jab aap aage () => laga dete hain, toh aap ek naya wrapper function bana dete hain:
+// 1. Render ke waqt: React dekhta hai () => deleteTodo("101"). Is baar bahar wale function ke aage () nahi laga hai.
+// 2. React is poore function ko bina chalaye ek parcel ki tarah pack karke button ke onClick ko de deta hai: "Jab koi tujh par click kare, tab is parcel ko kholna."
+// 3. Click ke waqt: Jab user button dabata hai, tab React us arrow function ko run karta hai, aur andar likha deleteTodo("101") tab execute hota hai.
+
+// Ek Simple Analogy:
+
+// • onClick={deleteTodo(todo.id)} = Kisi ko khana bana kar turant khila dena (chahe use abhi bhookh na ho).
+// • onClick={() => deleteTodo(todo.id)} = Khane ka tiffin pack karke de dena, taaki woh tabhi khaye jab use bhookh lage (yaani jab click ho).
