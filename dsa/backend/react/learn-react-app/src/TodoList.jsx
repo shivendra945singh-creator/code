@@ -193,57 +193,59 @@
 
 //** deleting from arrays 
 
-import {useState} from "react";
-import { v4 as uuidv4 } from "uuid";
+// import {useState} from "react";
+// import { v4 as uuidv4 } from "uuid";
 
-export default function TodoList() {
-    let [todos, setTodos] = useState([{task: "sample task", id: uuidv4()}]); //array of object
-    let [newTodo, setNewTodo] = useState("");
+// export default function TodoList() {
+//     let [todos, setTodos] = useState([{task: "sample task", id: uuidv4()}]); //array of object
+//     let [newTodo, setNewTodo] = useState("");
 
-    let addNewTask = () => {
-      setTodos((prevTodos) => {
-        return [...prevTodos, {task: newTodo, id: uuidv4() }]
-      });
-      setNewTodo(""); 
-    };
+//     let addNewTask = () => {
+//       setTodos((prevTodos) => {
+//         return [...prevTodos, {task: newTodo, id: uuidv4() }]
+//       });
+//       setNewTodo(""); 
+//     };
     
 
-    let updateTodoValue = (event) => {
-        setNewTodo(event.target.value);
-    };
+//     let updateTodoValue = (event) => {
+//         setNewTodo(event.target.value);
+//     };
 
-    let deleteTodo = (id) => { //id pass as argument
-        // console.log(id);
-        // let copy = todos.filter((todo) => todo.id != id); //filter method return new copy array // filter generate new array   //jo mein task delete kar duga woh new array mein nhi dekega console mein
-        // console.log(copy);
-        // or(to solve above problem)
-       setTodos(todos.filter((todo) => todo.id != id));    //update show on ui
-    }; 
+//     let deleteTodo = (id) => { //id pass as argument
+//         // console.log(id);
+//         // let copy = todos.filter((todo) => todo.id != id); //filter method return new copy array // filter generate new array   //jo mein task delete kar duga woh new array mein nhi dekega console mein
+//         // console.log(copy);
+//         // or(to solve above problem)
+//         // setTodos(todos.filter((todo) => todo.id != id));    //update show on ui
+//         // or as callback
+//         setTodos((prevTodos) => todos.filter((prevTodos) => prevTodos.id != id)); 
+//     }; 
     
-    return(
-        <>
-        <br></br>  <br></br>  <br></br>
+//     return(
+//         <>
+//         <br></br>  <br></br>  <br></br>
 
-        <input placeholder="add a task?" value={newTodo} onChange={updateTodoValue}></input>
-        <button onClick={addNewTask}>ADD TASK</button>
+//         <input placeholder="add a task?" value={newTodo} onChange={updateTodoValue}></input>
+//         <button onClick={addNewTask}>ADD TASK</button>
        
-        <br></br>  <br></br>  <br></br>
+//         <br></br>  <br></br>  <br></br>
         
-        <h4>Task to do</h4>
-        <ul>
-            {todos.map((todo) => ( 
-                <li key={todo.id}>
-                  <span>{todo.task}</span> 
-                  &nbsp;&nbsp;&nbsp;
-                {/* <button onClick={deleteTodo(todo.id)}>delete</button> */}   {/* // ye method execute ho jayega pir on click karne se kuch nhi hoga. automatically  woh kud hi execute ho jayega delete button par click karne se kuch nhi hoga // mein  key pass karna chata hu par iss function ko abi execute nhi karna chata hu */}
-                {/* //or to solve above problem write as arrow function */}
-                <button onClick={() => deleteTodo(todo.id)}>delete</button>      {/*  method ko execute nhi karega bus uski copy create kardega with some argument  // ab delete par click karuga toh uski aaygi console mein*/}
-                </li>  
-            ))}
-        </ul>
-        </>
-    );
-}
+//         <h4>Task to do</h4>
+//         <ul>
+//             {todos.map((todo) => ( 
+//                 <li key={todo.id}>
+//                   <span>{todo.task}</span> 
+//                   &nbsp;&nbsp;&nbsp;
+//                 {/* <button onClick={deleteTodo(todo.id)}>delete</button> */}   {/* // ye method execute ho jayega pir on click karne se kuch nhi hoga. automatically  woh kud hi execute ho jayega delete button par click karne se kuch nhi hoga // mein  key pass karna chata hu par iss function ko abi execute nhi karna chata hu */}
+//                 {/* //or to solve above problem write as arrow function */}
+//                 <button onClick={() => deleteTodo(todo.id)}>delete</button>      {/*  method ko execute nhi karega bus uski copy create kardega with some argument  // ab delete par click karuga toh uski aaygi console mein*/}
+//                 </li>  
+//             ))}
+//         </ul>
+//         </>
+//     );
+// }
 
 //dry run
 
@@ -275,7 +277,6 @@ export default function TodoList() {
 //   &nbsp;&nbsp;&nbsp;
 //   <button onClick={() => deleteTodo("202-xyz")}>delete</button>
 // </li>
-// Use code with caution.
 
 // 2. Screen par kya print/render hoga (Browser Output):
 
@@ -298,7 +299,6 @@ export default function TodoList() {
 //   { task: "Code React", id: "101" },
 //   { task: "Drink Water", id: "202" }
 // ];
-// Use code with caution.
 
 // Part 1: Jab Screen Render Hoti Hai (todos.map aur onClick)
 
@@ -311,7 +311,7 @@ export default function TodoList() {
 //   <span>Code React</span>
 //   <button onClick={() => deleteTodo("101")}>delete</button>
 // </li>
-// Use code with caution.
+
 // • Yahan kya hua? Arrow function () => deleteTodo("101") ki wajah se deleteTodo abhi execute nahi hua. React ne bas button #1 ke onClick par ek chhota sa function bandh (bind) kar diya hai jisme "101" yaad rakha gaya hai.
 
 // Iteration 2 (todo = { task: "Drink Water", id: "202" })
@@ -321,7 +321,7 @@ export default function TodoList() {
 //   <span>Drink Water</span>
 //   <button onClick={() => deleteTodo("202")}>delete</button>
 // </li>
-// Use code with caution.
+
 // • Yahan kya hua? Button #2 ke onClick par ek doosra arrow function bandh gaya hai jisme "202" yaad rakha gaya hai.
 // (Note: Agar aapne onClick={deleteTodo(todo.id)} bina arrow function ke likha hota, toh isi render ke waqt dono functions turant chal jaate aur list banne se pehle hi sab delete ho jata!)
 
@@ -339,7 +339,6 @@ export default function TodoList() {
 // let deleteTodo = (id) => { // yahan id = "101" aaya
 //   setTodos(todos.filter((todo) => todo.id != id));
 // };
-// Use code with caution.
 
 // Step 3: todos.filter(...) chalta hai (Naya array banne ka process)
 
@@ -360,7 +359,7 @@ export default function TodoList() {
 // [
 //   { task: "Drink Water", id: "202" }
 // ]
-// Use code with caution.
+
 // Ab setTodos(...) is naye array ko todos state mein save kar deta hai.
 
 // Part 3: Re-Render (Screen Update)
@@ -392,3 +391,253 @@ export default function TodoList() {
 
 // • onClick={deleteTodo(todo.id)} = Kisi ko khana bana kar turant khila dena (chahe use abhi bhookh na ho).
 // • onClick={() => deleteTodo(todo.id)} = Khane ka tiffin pack karke de dena, taaki woh tabhi khaye jab use bhookh lage (yaani jab click ho).
+
+
+
+
+
+
+// Kyunki JavaScript mein har function kuch na kuch return zaroor karta hai—aur agar aap return keyword nahi likhte, toh JavaScript khud se undefined return kar deta hai.
+// Aapke deleteTodo function ko dekhiye, woh kuch aisa hoga:
+// jsx
+// let deleteTodo = (id) => {
+//   setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
+//   // Yahan koi 'return ...' nahi likha hai!
+// };
+
+// Jab JavaScript deleteTodo(todo.id) ko chalata hai:
+// 1. Woh andar jaakar setTodos(...) chalata hai (jisse state update hoti hai).
+// 2. Function ke aakhir mein pahunchta hai aur dekhta hai ki koi return statement nahi hai.
+// 3. Isliye JavaScript is poore function call ka result undefined maan leta hai.
+// Toh JSX mein:
+// jsx
+// <button onClick={deleteTodo(todo.id)}>Delete</button>
+
+// Run hone ke baad React ko aisa dikhta hai:
+// jsx
+// <button onClick={undefined}>Delete</button>
+// Ab button ke onClick ke paas koi function bacha hi nahi, sirf undefined (khaali value) set ho gayi hai. Isliye baad mein button par click karne par bhi kuch nahi hota!
+
+
+
+
+// Bina () ke (Function Reference)
+
+// javascript
+// function sayHello() {
+//   console.log("Namaste!");
+// }
+
+// let buttonAction = sayHello;
+// console.log(buttonAction); 
+// // Output: ƒ sayHello() { console.log("Namaste!"); }  <-- Poora function store hua hai!
+
+// // Ab jab aap buttonAction ke aage () lagayenge, tab chalega:
+// buttonAction(); 
+// // Output: "Namaste!"
+// Use code with caution.
+
+// 2. () ke saath (Function Call)
+
+// javascript
+// function sayHello() {
+//   console.log("Namaste!");
+// }
+
+// let buttonAction = sayHello(); // Yahan turant "Namaste!" print ho gaya
+// console.log(buttonAction);     // Output: undefined  <-- Kyunki sayHello ne kuch return nahi kiya!
+// Use code with caution.
+// Fark dekha aapne?
+// • let buttonAction = sayHello; mein buttonAction ke paas asli function hai (isliye undefined nahi aaya).
+// • let buttonAction = sayHello(); mein buttonAction ke paas undefined aaya, kyunki function pehle hi chal chuka hai.
+
+// Kya aapko function reference (bina () ke) aur function call (() ke saath) ka farq ab poori tarah clear hai?
+
+// Koi baat nahi! Isko bilkul normal zindagi aur ek chhote JavaScript example se samajhte hain.
+// Maan lijiye aapne ek function banaya:
+// javascript
+// function sayHello() {
+//   console.log("Namaste!");
+// }
+// Ab JavaScript mein is function ko use karne ke do tarike hain:
+
+// 1. Function Reference: sayHello (Bina brackets () ke)
+
+// • Matlab: Aap sirf us function ka naam / pata (address) bata rahe hain. Aapne use chalaya nahi hai.
+// • Real-life example: Jaise kisi ko TV ka remote dena. Abhi TV chalu nahi hua hai, bas remote saamne wale ke haath mein hai. Jab woh button dabayega, tab TV chalega.
+// • Code mein:javascript
+// let buttonAction = sayHello; // Abhi "Namaste!" print NAHI hoga.
+
+// 2. Function Call: sayHello() (Brackets () ke saath)
+
+// • Matlab: Brackets () lagate hi aap JavaScript ko order dete hain: "Abhi ke abhi is function ko chalao!"
+// • Real-life example: Jaise khud hi remote ka button abhi daba dena.
+// • Code mein:javascript
+// let buttonAction = sayHello(); // Turant "Namaste!" print ho jayega!
+// Aur kyunki sayHello ne koi value return nahi ki, toh buttonAction ke andar undefined (khaali) chala jayega.
+
+// Ab isko React ke onClick se jodiye:
+
+// React ka onClick aapse kehta hai: "Mujhe remote (function reference) do, taaki jab user click kare toh main button daba sakoon."
+// • Jab aap onClick={deleteTodo(todo.id)} likhte hain, toh brackets () ki wajah se aap khud hi button daba dete hain render ke waqt, aur onClick ko khaali haath (undefined) de dete hain.
+// • Jab aap onClick={() => deleteTodo(todo.id)} likhte hain, toh () => ... ek naya remote banata hai (jiske aage () nahi laga hai), aur woh remote onClick ko mil jata hai.
+
+
+//**update all in array 
+
+// import {useState} from "react";
+// import { v4 as uuidv4 } from "uuid";
+
+// export default function TodoList() {
+//     let [todos, setTodos] = useState([{task: "sample task", id: uuidv4()}]); //array of object
+//     let [newTodo, setNewTodo] = useState("");
+
+//     let addNewTask = () => {
+//       setTodos((prevTodos) => {
+//         return [...prevTodos, {task: newTodo, id: uuidv4() }]
+//       });
+//       setNewTodo(""); 
+//     };
+
+//     let updateTodoValue = (event) => {
+//         setNewTodo(event.target.value);
+//     };
+
+//     let deleteTodo = (id) => { 
+//        //setTodos(todos.filter((todo) => todo.id != id));  
+//        //or as callback
+//        setTodos((prevTodos) => todos.filter((prevTodos) => prevTodos.id != id));  
+//     }; 
+
+//     // let upperCaseAll = () => {
+//         // setTodos(
+//         //     todos.map((todo) => {
+//         //         return {
+//         //             ...todo, task: todo.task.toUpperCase(),
+//         //         };
+//         //     })
+//         // );
+//     // };
+//     //or as callback
+//     let upperCaseAll = () => {
+//         setTodos((prevTodos) => 
+//             prevTodos.map((todo) => {
+//                 return {
+//                     ...todo, task: todo.task.toUpperCase(),
+//                 };
+//             })
+//         );
+//     };
+    
+//     return(
+//         <>
+//         <br></br>  <br></br>  <br></br>
+
+//         <input placeholder="add a task?" value={newTodo} onChange={updateTodoValue}></input>
+//         <button onClick={addNewTask}>ADD TASK</button>
+       
+//         <br></br>  <br></br>  <br></br>
+        
+//         <h4>Task to do</h4>
+//         <ul>
+//             {todos.map((todo) => ( 
+//                 <li key={todo.id}>
+//                   <span>{todo.task}</span> 
+//                   &nbsp;&nbsp;&nbsp;
+//                 <button onClick={() => deleteTodo(todo.id)}>delete</button>    
+//                 </li>  
+//             ))}
+//         </ul>
+//         <button onClick={upperCaseAll} > UpperCaseAll</button>
+//         </>
+//     );
+// }
+
+
+//**update one in array 
+
+import {useState} from "react";
+import { v4 as uuidv4 } from "uuid";
+
+export default function TodoList() {
+    let [todos, setTodos] = useState([{task: "sample task", id: uuidv4()}]); //array of object
+    let [newTodo, setNewTodo] = useState("");
+
+    let addNewTask = () => {
+      setTodos((prevTodos) => {
+        return [...prevTodos, {task: newTodo, id: uuidv4() }]
+      });
+      setNewTodo(""); 
+    };
+
+    let updateTodoValue = (event) => {
+        setNewTodo(event.target.value);
+    };
+
+    let deleteTodo = (id) => { 
+       setTodos((prevTodos) => todos.filter((prevTodos) => prevTodos.id != id));  
+    }; 
+
+    
+    let upperCaseAll = () => {
+        setTodos((prevTodos) => 
+            prevTodos.map((todo) => {
+                return {
+                    ...todo, task: todo.task.toUpperCase(),
+                };
+            })
+        );
+    };
+
+    //  let upperCaseOne = (id) => {
+    //     setTodos((todos) => 
+    //         todos.map((todo) => {
+    //           if(todo.id == id) {
+    //             return {
+    //                 ...todo, task: todo.task.toUpperCase(),
+    //             };
+    //           }else{
+    //             return todo;
+    //           }
+    //         })
+    //     )
+    // };
+    //or as callback
+    let upperCaseOne = (id) => {
+        setTodos((prevTodos) => 
+            prevTodos.map((todo) => {
+              if(todo.id == id) {
+                return {
+                    ...todo, task: todo.task.toUpperCase(),
+                };
+              }else{
+                return todo;
+              }
+            })
+        )
+    };
+    
+    return(
+        <>
+        <br></br>  <br></br>  <br></br>
+
+        <input placeholder="add a task?" value={newTodo} onChange={updateTodoValue}></input>
+        <button onClick={addNewTask}>ADD TASK</button>
+       
+        <br></br>  <br></br>  <br></br>
+        
+        <h4>Task to do</h4>
+        <ul>
+            {todos.map((todo) => ( 
+                <li key={todo.id}>
+                  <span>{todo.task}</span> 
+                  &nbsp;&nbsp;&nbsp;
+                <button onClick={() => deleteTodo(todo.id)}>delete</button>    
+                <button onClick={() => upperCaseOne(todo.id)}>UpperCase One</button>   
+                </li>  
+            ))}
+        </ul>
+        <button onClick={upperCaseAll} > UpperCaseAll</button>
+        </>
+    );
+}
